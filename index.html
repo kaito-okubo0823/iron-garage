@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON GARAGE | バイク専門店</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #141414;
+    --bg-3: #1c1c1c;
+    --accent: #e63946;
+    --accent-glow: rgba(230,57,70,0.4);
+    --text: #f4f4f4;
+    --text-dim: #a8a8a8;
+    --text-mute: #6b6b6b;
+    --border: #2a2a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ==================== ヘッダー ==================== */
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+
+  .nav {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover::after { width: 100%; }
+
+  .cta-btn {
+    background: var(--accent);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .cta-btn:hover {
+    background: #c82a36;
+    box-shadow: 0 4px 20px var(--accent-glow);
+    transform: translateY(-1px);
+  }
+
+  /* ハンバーガー（モバイル） */
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: block; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg-2);
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+
+  /* ==================== ヒーロー ==================== */
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(10,10,10,0.5) 0%, rgba(230,57,70,0.15) 100%),
+      url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=1920&q=80') center/cover;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.7) 70%, var(--bg) 100%);
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 0 20px;
+    animation: fadeUp 1s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(230,57,70,0.2);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .hero h1 .accent {
+    color: var(--accent);
+    display: inline-block;
+    text-shadow: 0 0 40px var(--accent-glow);
+  }
+
+  .hero p {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--text-dim);
+    margin-bottom: 36px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary, .btn-outline {
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  .btn-outline:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-dim);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
+
+  /* ==================== セクション共通 ==================== */
+  section {
+    padding: 100px 28px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+  }
+
+  .section-title .red { color: var(--accent); }
+
+  .section-desc {
+    color: var(--text-dim);
+    margin-top: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ==================== ABOUT ==================== */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .about { grid-template-columns: 1fr; }
+  }
+
+  .about-image {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800&q=80') center/cover;
+  }
+
+  .about-image::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    right: 20px;
+    bottom: 20px;
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .about-text h2 {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: 0.03em;
+  }
+
+  .about-text p {
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat .num {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .stat .label {
+    font-size: 0.75rem;
+    color: var(--text-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ==================== BIKES ==================== */
+  .bikes-section { background: var(--bg-2); max-width: none; padding-left: 28px; padding-right: 28px; }
+  .bikes-inner { max-width: 1280px; margin: 0 auto; }
+
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .filter-tab:hover { color: var(--text); border-color: var(--text-dim); }
+
+  .filter-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .bikes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .bike-card {
+    background: var(--bg-3);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+    border: 1px solid var(--border);
+  }
+
+  .bike-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .bike-image {
+    aspect-ratio: 4/3;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bike-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.6) 100%);
+  }
+
+  .bike-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    z-index: 2;
+  }
+
+  .bike-tag.new { background: #06d6a0; }
+  .bike-tag.used { background: #4a4a4a; }
+
+  .bike-info {
+    padding: 20px;
+  }
+
+  .bike-info .brand {
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .bike-info h3 {
+    font-size: 1.15rem;
+    margin: 6px 0 12px;
+    font-weight: 700;
+  }
+
+  .bike-specs {
+    display: flex;
+    gap: 14px;
+    color: var(--text-mute);
+    font-size: 0.75rem;
+    margin-bottom: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .bike-specs span::before {
+    color: var(--accent);
+    margin-right: 4px;
+  }
+
+  .bike-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .bike-price .price {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: 1.6rem;
+    color: var(--text);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  .bike-price .price small {
+    font-size: 0.7rem;
+    color: var(--text-mute);
+    margin-left: 2px;
+  }
+
+  .bike-price button {
+    background: transparent;
+    border: 1px solid var(--text-dim);
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+  }
+
+  .bike-price button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ==================== SERVICES ==================== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .service-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .service-card p {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  .service-card .price-from {
+    margin-top: 16px;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  /* ==================== CONTACT ==================== */
+  .contact-section {
+    background: var(--bg-2);
+    max-width: none;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .contact-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+
+  @media (max-width: 768px) {
+    .contact-inner { grid-template-columns: 1fr; }
+  }
+
+  .contact-info h2 {
+    font-family: 'Bebas Neue', 'Impact', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-item .icon {
+    font-size: 1.4rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .info-item .label {
+    font-size: 0.75rem;
+    color: var(--text-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .info-item .value { color: var(--text); }
+
+  /* フォーム */
+  form {
+    background: var(--bg-3);
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .submit-btn:hover {
+    background: #c82a36;
+    box-shadow: 0 4px 20px var(--accent-glow);
+  }
+
+  /* ==================== フッター ==================== */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 50px 28px 24px;
+  }
+
+  .footer-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 768px) {
+    .footer-content { grid-template-columns: 1fr 1fr; }
+  }
+
+  .footer-brand .logo {
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .footer-brand p {
+    color: var(--text-mute);
+    font-size: 0.85rem;
+  }
+
+  .footer-col h4 {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col a {
+    color: var(--text-mute);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    text-align: center;
+    color: var(--text-mute);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .social-links a {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .social-links a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<header>
+  <nav class="nav">
+    <a href="#" class="logo">IRON<span>·</span>GARAGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#bikes">BIKES</a></li>
+      <li><a href="#services">SERVICES</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+    <a href="#contact" class="cta-btn">来店予約</a>
+    <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">SINCE 2008 · TOKYO</span>
+    <h1>RIDE THE <span class="accent">FREEDOM</span></h1>
+    <p>厳選された国産・輸入車から、整備・カスタムまで。<br>あなたの「最高の一台」と出会える場所。</p>
+    <div class="hero-buttons">
+      <a href="#bikes" class="btn-primary">在庫を見る</a>
+      <a href="#contact" class="btn-outline">無料見積もり</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">SCROLL ↓</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-head">
+    <span class="section-tag">ABOUT US</span>
+    <h2 class="section-title">バイクと共に <span class="red">15年</span></h2>
+    <p class="section-desc">私たちは、ライダーの「乗る歓び」を最優先に考えるバイク専門店です。</p>
+  </div>
+
+  <div class="about">
+    <div class="about-image"></div>
+    <div class="about-text">
+      <h2>こだわりの一台を、あなたの元へ。</h2>
+      <p>IRON GARAGE は2008年、東京都世田谷区に開業した バイク専門店です。国産四大メーカーから欧州・米国の名車まで、 厳選された車両のみを取り扱っています。</p>
+      <p>整備士全員が国家資格を保有し、納車後のメンテナンス・カスタムまで責任をもって対応。「買って終わり」ではない、長く付き合える関係を大切にしています。</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="num">2,800+</div>
+          <div class="label">納車実績</div>
+        </div>
+        <div class="stat">
+          <div class="num">15</div>
+          <div class="label">年の経験</div>
+        </div>
+        <div class="stat">
+          <div class="num">98%</div>
+          <div class="label">顧客満足度</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIKES -->
+<section class="bikes-section" id="bikes">
+  <div class="bikes-inner">
+    <div class="section-head">
+      <span class="section-tag">OUR LINEUP</span>
+      <h2 class="section-title">ラインナップ <span class="red">/</span> BIKES</h2>
+      <p class="section-desc">新車・中古車・カスタム車を厳選してご用意。</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterBikes('all', this)">ALL</button>
+      <button class="filter-tab" onclick="filterBikes('sport', this)">SPORT</button>
+      <button class="filter-tab" onclick="filterBikes('cruiser', this)">CRUISER</button>
+      <button class="filter-tab" onclick="filterBikes('off', this)">OFF-ROAD</button>
+      <button class="filter-tab" onclick="filterBikes('vintage', this)">VINTAGE</button>
+    </div>
+
+    <div class="bikes-grid" id="bikesGrid">
+
+      <div class="bike-card" data-cat="sport">
+        <div class="bike-image" style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=600&q=80')">
+          <span class="bike-tag new">NEW</span>
+        </div>
+        <div class="bike-info">
+          <div class="brand">YAMAHA</div>
+          <h3>YZF-R1 2024</h3>
+          <div class="bike-specs">
+            <span>998cc</span>
+            <span>200ps</span>
+            <span>2024年式</span>
+          </div>
+          <div class="bike-price">
+            <div class="price">¥2,580,000<small>(税込)</small></div>
+            <button>詳細</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card" data-cat="cruiser">
+        <div class="bike-image" style="background-image:url('https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&q=80')">
+          <span class="bike-tag">中古</span>
+        </div>
+        <div class="bike-info">
+          <div class="brand">HARLEY-DAVIDSON</div>
+          <h3>Sportster S</h3>
+          <div class="bike-specs">
+            <span>1,252cc</span>
+            <span>121ps</span>
+            <span>2022年式</span>
+          </div>
+          <div class="bike-price">
+            <div class="price">¥1,890,000<small>(税込)</small></div>
+            <button>詳細</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card" data-cat="off">
+        <div class="bike-image" style="background-image:url('https://images.unsplash.com/photo-1611241893603-3c359704e0ee?w=600&q=80')">
+          <span class="bike-tag new">NEW</span>
+        </div>
+        <div class="bike-info">
+          <div class="brand">KTM</div>
+          <h3>1290 Super Adventure R</h3>
+          <div class="bike-specs">
+            <span>1,301cc</span>
+            <span>160ps</span>
+            <span>2024年式</span>
+          </div>
+          <div class="bike-price">
+            <div class="price">¥2,420,000<small>(税込)</small></div>
+            <button>詳細</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card" data-cat="vintage">
+        <div class="bike-image" style="background-image:url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=600&q=80')">
+          <span class="bike-tag used">VINTAGE</span>
+        </div>
+        <div class="bike-info">
+          <div class="brand">KAWASAKI</div>
+          <h3>Z900RS Cafe</h3>
+          <div class="bike-specs">
+            <span>948cc</span>
+            <span>111ps</span>
+            <span>2021年式</span>
+          </div>
+          <div class="bike-price">
+            <div class="price">¥1,380,000<small>(税込)</small></div>
+            <button>詳細</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card" data-cat="sport">
+        <div class="bike-image" style="background-image:url('https://images.unsplash.com/photo-1591637333472-99571d2c2c75?w=600&q=80')">
+          <span class="bike-tag new">NEW</span>
+        </div>
+        <div class="bike-info">
+          <div class="brand">DUCATI</div>
+          <h3>Panigale V4 S</h3>
+          <div class="bike-specs">
+            <span>1,103cc</span>
+            <span>215ps</span>
+            <span>2024年式</span>
+          </div>
+          <div class="bike-price">
+            <div class="price">¥3,580,000<small>(税込)</small></div>
+            <button>詳細</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bike-card" data-cat="cruiser">
+        <div class="bike-image" style="background-image:url('https://images.unsplash.com/photo-1517022812141-23620dba5c23?w=600&q=80')">
+          <span class="bike-tag used">中古</span>
+        </div>
+        <div class="bike-info">
+          <div class="brand">HONDA</div>
+          <h3>Rebel 1100</h3>
+          <div class="bike-specs">
+            <span>1,084cc</span>
+            <span>87ps</span>
+            <span>2023年式</span>
+          </div>
+          <div class="bike-price">
+            <div class="price">¥1,180,000<small>(税込)</small></div>
+            <button>詳細</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head">
+    <span class="section-tag">SERVICES</span>
+    <h2 class="section-title">サービス <span class="red">/</span> SERVICES</h2>
+    <p class="section-desc">購入後も安心。整備・カスタム・買取まで一貫対応。</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>定期メンテナンス</h3>
+      <p>オイル交換・タイヤ・ブレーキ・チェーン整備など、国家資格保有の整備士が対応。</p>
+      <div class="price-from">¥3,500〜</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <h3>カスタム</h3>
+      <p>マフラー交換からフルカスタムまで、あなただけの一台を作り上げます。</p>
+      <div class="price-from">見積もり無料</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <h3>高価買取</h3>
+      <p>他社より1万円でも安ければご相談を。LINE査定で最短10分回答。</p>
+      <div class="price-from">査定無料</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <h3>車検・点検</h3>
+      <p>陸運局指定整備工場として、ハイレベルな車検を低価格で。</p>
+      <div class="price-from">¥38,000〜</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏍️</div>
+      <h3>ローン・保険</h3>
+      <p>各社ローン取扱・保険代理店業も完備。最適なプランをご提案します。</p>
+      <div class="price-from">金利1.9%〜</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <h3>全国納車</h3>
+      <p>北海道から沖縄まで、全国どこへでも責任をもってお届けします。</p>
+      <div class="price-from">¥15,000〜</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <span class="section-tag">CONTACT</span>
+      <h2>お気軽に<br>ご相談ください</h2>
+      <p style="color: var(--text-dim); margin-bottom: 16px;">来店予約・見積もり・カスタムのご相談など、なんでもお気軽にお問い合わせください。</p>
+
+      <div class="info-item">
+        <div class="icon">📍</div>
+        <div>
+          <div class="label">SHOP</div>
+          <div class="value">〒154-0001 東京都世田谷区池尻 X-X-X</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon">📞</div>
+        <div>
+          <div class="label">TEL</div>
+          <div class="value">03-XXXX-XXXX</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon">✉️</div>
+        <div>
+          <div class="label">MAIL</div>
+          <div class="value">info@iron-garage.example.jp</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon">🕒</div>
+        <div>
+          <div class="label">OPEN</div>
+          <div class="value">10:00 - 19:00（火曜定休）</div>
+        </div>
+      </div>
+    </div>
+
+    <form onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。確認次第ご連絡します。'); this.reset();">
+      <div class="form-group">
+        <label>お名前</label>
+        <input type="text" required>
+      </div>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" required>
+      </div>
+      <div class="form-group">
+        <label>電話番号</label>
+        <input type="tel">
+      </div>
+      <div class="form-group">
+        <label>ご用件</label>
+        <select>
+          <option>車両のお見積もり</option>
+          <option>来店予約</option>
+          <option>整備・カスタム相談</option>
+          <option>買取査定</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>メッセージ</label>
+        <textarea placeholder="ご希望の車種・予算・カスタム内容など"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">送信する</button>
+    </form>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">IRON<span>·</span>GARAGE</a>
+      <p>東京・世田谷のバイク専門店。<br>厳選車両と確かな整備技術で、<br>あなたのバイクライフを支えます。</p>
+      <div class="social-links">
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="X">𝕏</a>
+        <a href="#" title="YouTube">▶</a>
+        <a href="#" title="LINE">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>SHOP</h4>
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#bikes">在庫一覧</a></li>
+        <li><a href="#services">サービス</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>SUPPORT</h4>
+      <ul>
+        <li><a href="#contact">お問い合わせ</a></li>
+        <li><a href="#">よくある質問</a></li>
+        <li><a href="#">アクセス</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>LEGAL</h4>
+      <ul>
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">特定商取引法</a></li>
+        <li><a href="#">古物営業法表記</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 IRON GARAGE. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // バイクフィルター
+  function filterBikes(category, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cards = document.querySelectorAll('.bike-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.cat === category) {
+        card.style.display = '';
+        setTimeout(() => card.style.opacity = '1', 10);
+      } else {
+        card.style.opacity = '0';
+        setTimeout(() => card.style.display = 'none', 200);
+      }
+    });
+  }
+
+  // スクロールでヘッダー縮小
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 100) {
+      header.style.padding = '0';
+    } else {
+      header.style.padding = '';
+    }
+    lastScroll = window.scrollY;
+  });
+
+  // モバイルメニュー閉じる
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
